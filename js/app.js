@@ -408,6 +408,7 @@
               '<span class="time-sticker ' + (isFk ? 'is-fukuoka' : '') + '">' + escapeHtml(item.time) + '</span>' +
               (duration ? '<span class="badge">' + ICONS.clock + '<span>約 ' + escapeHtml(duration) + '</span></span>' : '') +
               (item.transport ? '<span class="transit-ticket ' + (isFk ? 'is-fukuoka' : '') + '">' + escapeHtml(item.transport) + '</span>' : '') +
+              (item.check ? '<span class="badge badge-stamp">' + ICONS.alert + '<span>' + escapeHtml(item.check) + '</span></span>' : '') +
             '</div>' +
             '<h3 class="item-title">' + escapeHtml(item.title) + '</h3>' +
             (item.notes ? '<div class="item-note">' + renderMultiline(item.notes) + '</div>' : '') +

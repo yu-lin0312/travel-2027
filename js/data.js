@@ -2,7 +2,7 @@
 window.TRIP_DATA = {
   meta: {
     title: '日本跨年雙城：北海道 & 福岡',
-    version: 'v1.1.0',
+    version: 'v1.2.0',
     updatedAt: '2026/12/22',
     startDate: '2026-12-27',
     endDate: '2027-01-05',
@@ -167,7 +167,7 @@ window.TRIP_DATA = {
           icon: 'passport',
           title: '桃園國際機場第一航廈報到',
           transport: '',
-          notes: '',
+          notes: 'IT234 06:15 起飛，建議 04:00 前抵達機場；前一晚可考慮住機場附近，大眾運輸可能趕不上這個時間。',
           mapQuery: '桃園國際機場第一航廈'
         },
         {
@@ -248,6 +248,7 @@ window.TRIP_DATA = {
           time: '15:30-17:30',
           icon: 'cablecar',
           title: '藻岩山纜車',
+          check: '冬季運轉時間需確認',
           transport: '札幌市電至纜車入口站 → 藻岩山纜車',
           notes: '從薄野直接搭札幌市電（路面電車）至「纜車入口站」，上山看日落轉黑夜的日本新三大夜景。',
           mapQuery: '藻岩山纜車 札幌'
@@ -282,6 +283,7 @@ window.TRIP_DATA = {
           time: '10:00-12:30',
           icon: 'walk',
           title: '小樽運河、堺町通商店街',
+          check: '年末商店營業時間需確認',
           transport: '步行',
           notes: '逛北一硝子館、小樽音樂盒堂等室內特色商店。',
           mapQuery: '小樽運河 小樽'
@@ -290,6 +292,7 @@ window.TRIP_DATA = {
           time: '13:00-14:00',
           icon: 'food',
           title: '午餐：小樽三角市場、堺町通熟食或 Cafe BaaL（カフェバール）',
+          check: '年末營業需電話確認',
           transport: '步行',
           notes: '從堺町通步行返回小樽站附近用餐；可選義大利麵或牛排丼，預算約每人 1,000–2,000 日圓。若點牛排，可依需求請店家充分煎熟。地址：小樽市稲穂 3-8-10，距小樽站約步行 2 分鐘。可能需要候位，建議預留時間；12/29 年末營業情況請行前向店家確認（電話：0134-22-2282）。若休息或候位過久，可改至小樽三角市場或其他餐廳用餐。',
           mapQuery: 'Cafe BaaL 小樽市稲穂3-8-10'
@@ -332,6 +335,7 @@ window.TRIP_DATA = {
           time: '08:30-10:00',
           icon: 'food',
           title: '札幌二條市場（結束後回 JR Inn 退房）',
+          check: '年末營業時間需確認',
           transport: '',
           notes: '可吃輕食或熟食海鮮，結束後回 JR Inn 札幌站南口退房（10:00 Check-out）。',
           mapQuery: '二條市場 札幌'
@@ -341,7 +345,7 @@ window.TRIP_DATA = {
           icon: 'food',
           title: '午餐：札幌站美食街（JR Tower／大丸 8F）',
           transport: '',
-          notes: '搭接駁車前於札幌站美食街用餐。',
+          notes: '搭接駁車前於札幌站美食街用餐。10:00 退房後到 13:15 集合之間有空檔，行李可寄放札幌站投幣置物櫃（需確認空位）。',
           mapQuery: '大丸札幌店'
         },
         {
@@ -422,6 +426,7 @@ window.TRIP_DATA = {
           time: '晚餐時段',
           icon: 'food',
           title: '晚餐：根室花丸 COCONO SUSUKINO 店',
+          check: '跨年夜營業與排隊狀況需確認',
           transport: '',
           notes: '建議 16:30～17:00 先抽牌。備案：至同棟 B1 AEON 超市外帶壽司與草莓優格，回飯店享用。',
           mapQuery: '根室花まる COCONO SUSUKINO 札幌'
@@ -430,6 +435,7 @@ window.TRIP_DATA = {
           time: '20:00後',
           icon: 'sparkle',
           title: '跨年夜（視當天氣溫與體力二選一）',
+          check: '深夜交通（地鐵／計程車）需確認',
           transport: '',
           notes: '方案 A（戶外熱鬧體驗）：回飯店休息至 23:00，前往北海道神宮或成田山札幌別院體驗「除夕敲鐘」與新年「初詣」，逛雪地屋台攤販吃點心。\n方案 B（溫暖耍廢體驗）：早點回相鐵飯店吹暖氣，看《紅白歌唱大賽》轉播，開箱下午買的生魚片、炸物與啤酒跨年。',
           mapQuery: '北海道神宮 札幌'
@@ -457,7 +463,7 @@ window.TRIP_DATA = {
           icon: 'plane',
           title: 'CTS 新千歲機場 → FUK 福岡機場',
           transport: '飛機（日本航空 JL3510）',
-          notes: '',
+          notes: '北海道冬季可能因降雪延誤，當天福岡未排需要預約的行程。',
           mapQuery: '福岡機場'
         },
         {
@@ -507,7 +513,8 @@ window.TRIP_DATA = {
           icon: 'bag',
           title: '天神地下街、博多運河城',
           transport: '',
-          notes: '提醒：當日 11:00 前須先退房寄放行李（晚上回櫃檯領取新雙床房房卡）。多數百貨於 1/2 開市，可逛新年福袋。',
+          notes: '提醒：當日 11:00 前須先退房寄放行李（晚上回櫃檯領取新雙床房房卡）。多數百貨於 1/2 開市，可逛新年福袋。建議 1/1 入住時先詢問櫃檯，1/2 是否可提早領取新房卡並直接放行李。',
+          check: '初賣營業時間需確認',
           mapQuery: '博多運河城 福岡'
         },
         {
@@ -541,7 +548,7 @@ window.TRIP_DATA = {
       date: '2027-01-03',
       weekday: '日',
       region: 'fukuoka',
-      title: '太宰府、挑 HOKA、福岡塔夜景',
+      title: '太宰府、挑 HOKA、天神晚餐',
       stayHotelId: 's-peria-hakata',
       items: [
         {
@@ -558,38 +565,39 @@ window.TRIP_DATA = {
           title: '太宰府天滿宮參拜、吃現烤梅枝餅',
           transport: '西鐵',
           notes: '拿掉柳川行程，步調輕鬆。',
+          check: '新年期間參道人潮與店家營業時間需確認',
           mapQuery: '太宰府天滿宮 福岡'
+        },
+        {
+          time: '午餐時段',
+          icon: 'food',
+          title: '午餐：太宰府表參道用餐',
+          transport: '',
+          notes: '原行程未指定午餐店家，現場挑選即可。',
+          mapQuery: '太宰府天滿宮 表参道'
         },
         {
           time: '下午',
           icon: 'bag',
           title: '博多運河城 Alpen FUKUOKA（挑 HOKA 鞋子）',
           transport: '',
-          notes: '營業至 21:00，全室內試穿並辦理退稅。',
+          notes: '營業至 21:00，全室內試穿並辦理退稅（需攜帶護照原件）。',
           mapQuery: 'Alpen FUKUOKA キャナルシティ博多'
-        },
-        {
-          time: '傍晚',
-          icon: 'camera',
-          title: '福岡塔觀景台（博多灣夕陽／夜景）',
-          transport: '',
-          notes: '營業至 22:00，沒有趕下一攤預約的壓力。',
-          mapQuery: '福岡塔'
         },
         {
           time: '晚餐時段',
           icon: 'food',
-          title: '晚餐：MARK IS 福岡ももち',
-          transport: '步行',
-          notes: '直接走到隔壁用餐，美食街與部分餐廳營業至 21:00–22:00，不用訂位、全室內。可從 2F/3F 的日式定食（おぼんdeごはん）、博多天婦羅（たかお）、名島亭拉麵，或 Kanazawa Maimon Sushi（生熟食可分開點）中挑一間。',
-          mapQuery: 'MARK IS 福岡ももち'
+          title: '晚餐：天神／中洲彈性用餐',
+          transport: '',
+          notes: '海鮮鐵板燒或炭烤海鮮，如磯貝。福岡塔與 MARK IS 晚餐已移到 D9。',
+          mapQuery: '磯貝 天神 福岡'
         },
         {
           time: '晚間',
           icon: 'bag',
           title: '回飯店前採買水果與優格',
           transport: '',
-          notes: '順路去博多阪急 B1（20:00 打烊）或 24 小時的 Sunny 駅南店。',
+          notes: '博多阪急 B1 於 20:00 打烊，晚餐後請先確認時間；來不及就改去 24 小時的 Sunny 駅南店。',
           mapQuery: 'Sunny 駅南店 福岡'
         }
       ]
@@ -599,16 +607,16 @@ window.TRIP_DATA = {
       date: '2027-01-04',
       weekday: '一',
       region: 'fukuoka',
-      title: 'teamLab 光影展、天神商圈與訂製枕頭',
+      title: 'teamLab、天神、福岡塔夜景與 MARK IS 晚餐',
       stayHotelId: 's-peria-hakata',
       items: [
         {
-          time: '時間待定',
-          icon: 'food',
-          title: '早午餐：MARK IS 福岡ももち',
+          time: '早餐時段',
+          icon: 'coffee',
+          title: '早餐：飯店附近或博多站輕食',
           transport: '',
-          notes: '睡飽後用餐。',
-          mapQuery: 'MARK IS 福岡ももち'
+          notes: 'teamLab 10:00 入場前先吃完；MARK IS 多半 10:00 才開門，不建議當早餐地點。',
+          mapQuery: '博多車站 福岡'
         },
         {
           time: '10:00-12:30',
@@ -616,26 +624,27 @@ window.TRIP_DATA = {
           title: 'BOSS E・ZO FUKUOKA（teamLab 沉浸式光影展）',
           transport: '',
           notes: '',
+          check: '通常需事先預約時段票，請至官網確認',
           mapQuery: 'BOSS E・ZO FUKUOKA'
         },
         {
-          time: '12:30-13:40',
-          icon: 'coffee',
-          title: '藥院或天神周邊咖啡／輕食',
+          time: '12:30-13:20',
+          icon: 'food',
+          title: '午餐：MARK IS 福岡ももち',
           transport: '',
-          notes: '準備前往天神。',
-          mapQuery: '藥院 福岡'
+          notes: 'teamLab 結束後就近用餐，13:20 前需動身前往天神（西川 14:00 預約）。',
+          mapQuery: 'MARK IS 福岡ももち'
         },
         {
           time: '14:00-14:40',
           icon: 'bed',
           title: '西川展示場福岡（雙人預約：訂製枕頭諮詢）',
           transport: '',
-          notes: '',
+          notes: '從百道濱前往天神需預留移動時間，請提早出發。',
           mapQuery: '西川 天神 福岡'
         },
         {
-          time: '14:40-18:00',
+          time: '14:40-16:30',
           icon: 'bag',
           title: '大名商圈與天神地下街',
           transport: '',
@@ -643,19 +652,28 @@ window.TRIP_DATA = {
           mapQuery: '天神地下街 福岡'
         },
         {
+          time: '17:00-18:00',
+          icon: 'camera',
+          title: '福岡塔觀景台（博多灣夕陽／夜景）',
+          transport: '',
+          notes: '營業至 22:00。1 月初日落約 17:30 前後，由天神前往百道濱需預留移動時間。',
+          check: '日落與營業時間需確認',
+          mapQuery: '福岡塔'
+        },
+        {
           time: '18:30',
           icon: 'food',
-          title: '晚餐：天神周邊美食',
-          transport: '',
-          notes: '隨機挑選餐廳或補齊前幾天沒吃到的清單。',
-          mapQuery: '天神 福岡'
+          title: '晚餐：MARK IS 福岡ももち',
+          transport: '步行',
+          notes: '福岡塔隔壁，美食街與部分餐廳營業至 21:00–22:00，不用訂位、全室內。可從 2F/3F 的日式定食（おぼんdeごはん）、博多天婦羅（たかお）、名島亭拉麵，或 Kanazawa Maimon Sushi（生熟食可分開點）中挑一間。',
+          mapQuery: 'MARK IS 福岡ももち'
         },
         {
           time: '20:30',
           icon: 'food',
           title: '宵夜：天神渡邊通屋台',
           transport: '',
-          notes: '視體力與天氣決定是否加碼體驗。',
+          notes: '視體力與天氣決定是否加碼體驗；從百道濱返回天神需預留時間。',
           mapQuery: '渡辺通 屋台 福岡'
         }
       ]
@@ -695,9 +713,9 @@ window.TRIP_DATA = {
         {
           time: '15:30-16:30',
           icon: 'bag',
-          title: '回博多車站拿行李，購買伴手禮',
+          title: '購買伴手禮，回 S-Peria 飯店拿行李',
           transport: '',
-          notes: '明太子、小雞蛋糕等伴手禮。',
+          notes: '行李寄放在 S-Peria Hotel 博多（請確認取行李時間）。明太子、小雞蛋糕等伴手禮可在博多站購買。',
           mapQuery: '博多車站 福岡'
         },
         {
@@ -705,7 +723,8 @@ window.TRIP_DATA = {
           icon: 'train',
           title: '前往福岡機場國際線航廈',
           transport: '地鐵',
-          notes: '',
+          notes: '福岡機場地鐵站位於國內線航廈，前往國際線航廈通常需再轉免費接駁巴士，請預留時間；IT271 19:55 起飛，建議至少 2 小時前抵達機場。',
+          check: '接駁巴士與報到時間需確認',
           mapQuery: '福岡機場 國際線航廈'
         },
         {
@@ -781,17 +800,17 @@ window.TRIP_DATA = {
       date: '2027/01/03 (日)',
       region: 'fukuoka',
       breakfast: '博多站地下街或天神隨手買輕食咖啡（不加購 S-Peria 飯店早餐）',
-      lunch: '太宰府順路吃現烤梅枝餅（未另排午餐）',
-      dinner: 'MARK IS 福岡ももち（おぼんdeごはん、博多天婦羅たかお、名島亭拉麵或 Kanazawa Maimon Sushi）',
+      lunch: '太宰府表參道用餐（現場挑選，並可順路吃現烤梅枝餅）',
+      dinner: '天神／中洲彈性用餐（推薦海鮮鐵板燒或炭烤海鮮，如磯貝）',
       marketNote: '博多阪急 B1（20:00 打烊）或 Sunny 駅南店（24 小時）補水果與優格'
     },
     {
       date: '2027/01/04 (一)',
       region: 'fukuoka',
-      breakfast: '睡飽後於 MARK IS 福岡ももち 吃早午餐',
-      lunch: '12:30 藥院或天神周邊咖啡、輕食',
-      dinner: '18:30 天神周邊美食（彈性選擇）',
-      marketNote: '博多阪急 B1 或 Sunny 駅南店，最後一晚補齊水果與優格'
+      breakfast: '飯店附近或博多站輕食（teamLab 10:00 入場前）',
+      lunch: '12:30 MARK IS 福岡ももち（teamLab 結束後就近用餐）',
+      dinner: '18:30 MARK IS 福岡ももち（福岡塔後；おぼんdeごはん、博多天婦羅たかお、名島亭拉麵或 Kanazawa Maimon Sushi）',
+      marketNote: '回程路上到 Sunny 駅南店（24 小時）補齊水果與優格；博多阪急 B1 20:00 打烊，可能來不及'
     },
     {
       date: '2027/01/05 (二)',
@@ -878,8 +897,9 @@ window.TRIP_DATA = {
         { name: 'Pietro（ピエトロ）義大利麵', type: '餐廳', note: 'D7 午餐', query: 'ピエトロ 天神 福岡' },
         { name: '大名商圈', type: '購物', note: 'D7、D9', query: '大名 福岡' },
         { name: '炉端とおでん 呼炉凪来 天神店', type: '餐廳', note: 'D7 晚餐', query: '呼炉凪来 天神店 福岡' },
-        { name: '福岡塔', type: '景點', note: 'D8 傍晚觀景台看博多灣夕陽／夜景（營業至 22:00）', query: '福岡塔' },
-        { name: 'MARK IS 福岡ももち', type: '購物／美食', note: 'D8 晚餐／D9 早午餐', query: 'MARK IS 福岡ももち' },
+        { name: '磯貝', type: '餐廳', note: 'D8 晚餐推薦選項之一', query: '磯貝 天神 福岡' },
+        { name: '福岡塔', type: '景點', note: 'D9 傍晚觀景台看博多灣夕陽／夜景（營業至 22:00）', query: '福岡塔' },
+        { name: 'MARK IS 福岡ももち', type: '購物／美食', note: 'D9 午餐與晚餐', query: 'MARK IS 福岡ももち' },
         { name: 'BOSS E・ZO FUKUOKA（teamLab）', type: '景點', note: 'D9 上午', query: 'BOSS E・ZO FUKUOKA' },
         { name: '西川展示場福岡', type: '預約體驗', note: 'D9 14:00 訂製枕頭諮詢', query: '西川 天神 福岡' },
         { name: '天神渡邊通屋台', type: '宵夜', note: 'D9 20:30（視情況）', query: '渡辺通 屋台 福岡' },
