@@ -2,7 +2,7 @@
 window.TRIP_DATA = {
   meta: {
     title: '日本跨年雙城：北海道 & 福岡',
-    version: 'v1.2.0',
+    version: 'v1.2.1',
     updatedAt: '2026/12/22',
     startDate: '2026-12-27',
     endDate: '2027-01-05',
@@ -193,6 +193,15 @@ window.TRIP_DATA = {
           transport: '',
           notes: '現場需補 3 晚升等差額 19,000 日圓（雙床房）。',
           mapQuery: 'JRイン札幌駅南口 札幌'
+        },
+        {
+          time: '15:30後',
+          icon: 'bag',
+          title: '挑 HOKA 鞋子（店家待確認）',
+          transport: '',
+          notes: '札幌的 HOKA 取扱店多在市區外圍（如スポーツデポ、メガスポーツ、ゼビオ、石井スポーツ），尚未指定店家。出發前請先查店家地址與庫存，再決定是否前往；若時間不夠，D8 福岡 Alpen 保留為備案。',
+          check: '店家與庫存需確認',
+          mapQuery: 'HOKA 取扱店 札幌'
         },
         {
           time: '16:00後',
@@ -579,9 +588,9 @@ window.TRIP_DATA = {
         {
           time: '下午',
           icon: 'bag',
-          title: '博多運河城 Alpen FUKUOKA（挑 HOKA 鞋子）',
+          title: '博多運河城 Alpen FUKUOKA（挑 HOKA 鞋子，備案）',
           transport: '',
-          notes: '營業至 21:00，全室內試穿並辦理退稅（需攜帶護照原件）。',
+          notes: '若 D1 在北海道已買到，可改為單純逛街。營業至 21:00，全室內試穿並辦理退稅（需攜帶護照原件）。',
           mapQuery: 'Alpen FUKUOKA キャナルシティ博多'
         },
         {
@@ -852,6 +861,7 @@ window.TRIP_DATA = {
         { name: '新千歲機場', type: '機場', note: 'D1 入境／D6 飛福岡', query: '新千歲機場 北海道' },
         { name: 'JR Inn 札幌站南口', type: '住宿', note: '12/27–12/30', query: 'JRイン札幌駅南口 札幌' },
         { name: '狸小路商店街', type: '景點／購物', note: 'D1、D3', query: '狸小路商店街 札幌' },
+        { name: 'HOKA 取扱店（待確認）', type: '購物', note: 'D1 挑 HOKA 鞋子，札幌市區外圍為主，請先確認店家與庫存', query: 'HOKA 取扱店 札幌' },
         { name: 'Soup Curry Treasure', type: '餐廳', note: 'D1 晚餐（湯咖哩）', query: 'Soup Curry Treasure 札幌' },
         { name: '二條市場', type: '市場／美食', note: 'D2、D4 早上', query: '二條市場 札幌' },
         { name: '北海道神宮', type: '景點', note: 'D2 參拜／D5 跨年方案 A', query: '北海道神宮 札幌' },
@@ -893,7 +903,7 @@ window.TRIP_DATA = {
         { name: '一蘭拉麵 總本店', type: '餐廳', note: 'D6 晚餐（中洲川端站）', query: '一蘭 本社総本店 福岡' },
         { name: '天神地下街', type: '購物', note: 'D7、D9', query: '天神地下街 福岡' },
         { name: '博多運河城', type: '購物', note: 'D7 早上／D8 下午', query: '博多運河城 福岡' },
-        { name: 'Alpen FUKUOKA（博多運河城）', type: '購物', note: 'D8 下午挑 HOKA 鞋子、可辦退稅（營業至 21:00）', query: 'Alpen FUKUOKA キャナルシティ博多' },
+        { name: 'Alpen FUKUOKA（博多運河城）', type: '購物', note: 'D8 下午挑 HOKA 鞋子備案、可辦退稅（營業至 21:00）', query: 'Alpen FUKUOKA キャナルシティ博多' },
         { name: 'Pietro（ピエトロ）義大利麵', type: '餐廳', note: 'D7 午餐', query: 'ピエトロ 天神 福岡' },
         { name: '大名商圈', type: '購物', note: 'D7、D9', query: '大名 福岡' },
         { name: '炉端とおでん 呼炉凪来 天神店', type: '餐廳', note: 'D7 晚餐', query: '呼炉凪来 天神店 福岡' },
