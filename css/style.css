@@ -1,0 +1,1653 @@
+/* 拼貼手帳 & 實體票券風樣式表（零漸層、零 Emoji、四邊完整細框、手作紙張厚度陰影） */
+:root {
+  --bg-page: #F6F1E7;
+  --bg-surface: #FFFDF9;
+  --bg-kraft: #EFE6D5;
+  --bg-note: #FBF5E6;
+  --border: #CFC3AE;
+  --border-ink: #8E806A;
+  --text: #2C2A28;
+  --text-muted: #6B6257;
+
+  /* 北海道雪景藍（主色） */
+  --hokkaido: #356888;
+  --hokkaido-dark: #234B63;
+  --hokkaido-soft: #DFECF4;
+  --hokkaido-border: #97B9CE;
+
+  /* 福岡柿子暖橘（點綴色） */
+  --fukuoka: #C86442;
+  --fukuoka-dark: #9B4629;
+  --fukuoka-soft: #F9E6DD;
+  --fukuoka-border: #DFB09C;
+
+  /* 朱紅印章色 */
+  --stamp-red: #C44B3F;
+  --stamp-soft: #FBEAE8;
+  --danger: #B3423C;
+  --danger-soft: #F9EAE9;
+  --danger-border: #E4B7B4;
+  --success: #366447;
+  --success-soft: #E6F0E9;
+
+  --paper-shadow: 2px 3px 0 rgba(92, 79, 60, 0.12);
+  --paper-shadow-strong: 3px 4px 0 rgba(92, 79, 60, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --max-width: 980px;
+
+  --font-display: "Zen Maru Gothic", "Noto Sans TC", "Hiragino Maru Gothic ProN", "Microsoft JhengHei", sans-serif;
+  --font-body: "Noto Sans TC", "Zen Maru Gothic", "Hiragino Sans", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: "DM Mono", "Zen Maru Gothic", "Noto Sans TC", ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 方格手帳紙底紋（使用 inline SVG Data URI，無 CSS 漸層） */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M22 0H0V22' fill='none' stroke='%23E5DDD0' stroke-width='0.9'/%3E%3C/svg%3E");
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ---------- 扉頁頁首 ---------- */
+.site-header {
+  padding: 22px 16px 10px;
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.notebook-cover {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px 18px;
+  box-shadow: var(--paper-shadow-strong);
+}
+
+.cover-washi {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  pointer-events: none;
+  line-height: 0;
+}
+
+.washi-strip {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.8deg);
+  pointer-events: none;
+  line-height: 0;
+  z-index: 2;
+}
+
+.washi-strip.is-right {
+  left: auto;
+  right: 22px;
+  transform: rotate(2.5deg);
+}
+
+.washi-strip.is-tilt-pos {
+  transform: translateX(-50%) rotate(1.6deg);
+}
+
+.washi-svg {
+  display: block;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--hokkaido-soft);
+  border: 1.5px solid var(--hokkaido);
+  color: var(--hokkaido-dark);
+  flex-shrink: 0;
+}
+
+.cover-copy {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.site-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+
+.site-meta {
+  margin: 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.cover-postmark {
+  line-height: 0;
+  transform: rotate(-6deg);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.postmark-svg {
+  display: block;
+  width: 128px;
+  height: auto;
+}
+
+@media (max-width: 580px) {
+  .cover-postmark {
+    display: none;
+  }
+}
+
+/* ---------- 書籤索引分頁列 ---------- */
+.tab-nav {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background-color: rgba(246, 241, 231, 0.96);
+  border-bottom: 1.5px dashed var(--border-ink);
+  padding-top: 6px;
+}
+
+.tab-nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2px 14px 8px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px 12px 8px 8px;
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 1px 2px 0 rgba(92, 79, 60, 0.08);
+  transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--hokkaido-border);
+  background-color: var(--hokkaido-soft);
+  color: var(--hokkaido-dark);
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: var(--hokkaido);
+  border-color: var(--hokkaido-dark);
+  color: #FFFFFF;
+  font-weight: 700;
+  transform: translateY(-2px);
+  box-shadow: 2px 3px 0 rgba(35, 75, 99, 0.22);
+}
+
+.tab-btn:focus-visible {
+  outline: 2px solid var(--hokkaido-dark);
+  outline-offset: 2px;
+}
+
+/* ---------- 主內容容器 ---------- */
+.main-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px 16px 36px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.section-heading {
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-heading .icon {
+  color: var(--hokkaido);
+}
+
+.section-heading.is-fukuoka .icon {
+  color: var(--fukuoka);
+}
+
+.section-heading-en {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-ink);
+  border-radius: 999px;
+  padding: 1px 9px;
+  background-color: var(--bg-surface);
+}
+
+.section-block + .section-block {
+  margin-top: 32px;
+}
+
+/* ---------- 基礎手帳卡片（四邊完整細框、無 hover 效果） ---------- */
+.card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  box-shadow: var(--paper-shadow);
+}
+
+.card + .card {
+  margin-top: 14px;
+}
+
+.card-washi {
+  padding-top: 24px;
+  border-color: var(--border-ink);
+}
+
+.card-kraft {
+  background-color: var(--bg-kraft);
+  border-color: var(--border-ink);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.card-grid .card + .card {
+  margin-top: 0;
+}
+
+@media (min-width: 720px) {
+  .card-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- 標籤與小印章 ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-note);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.badge-hokkaido {
+  background-color: var(--hokkaido-soft);
+  border-color: var(--hokkaido-border);
+  color: var(--hokkaido-dark);
+}
+
+.badge-fukuoka {
+  background-color: var(--fukuoka-soft);
+  border-color: var(--fukuoka-border);
+  color: var(--fukuoka-dark);
+}
+
+.badge-stamp {
+  background-color: var(--stamp-soft);
+  border-color: var(--stamp-red);
+  color: var(--stamp-red);
+}
+
+.nights-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 4px 8px;
+  border: 1.5px solid var(--hokkaido);
+  border-radius: 999px;
+  outline: 1px solid var(--hokkaido-border);
+  outline-offset: -4px;
+  color: var(--hokkaido-dark);
+  background-color: var(--hokkaido-soft);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: rotate(5deg);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nights-stamp.is-fukuoka {
+  border-color: var(--fukuoka);
+  outline-color: var(--fukuoka-border);
+  color: var(--fukuoka-dark);
+  background-color: var(--fukuoka-soft);
+}
+
+/* ---------- 按鈕與連結（至少 44px 高） ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-ink);
+  background-color: var(--bg-surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(92, 79, 60, 0.12);
+}
+
+.btn:hover {
+  background-color: var(--bg-note);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--hokkaido-dark);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--hokkaido);
+  border-color: var(--hokkaido-dark);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--hokkaido-dark);
+}
+
+.btn-danger {
+  border-color: var(--danger-border);
+  color: var(--danger);
+  background-color: var(--bg-surface);
+}
+
+.btn-danger:hover {
+  background-color: var(--danger-soft);
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.85rem;
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px dashed var(--hokkaido);
+  border-radius: var(--radius-md);
+  background-color: var(--hokkaido-soft);
+  color: var(--hokkaido-dark);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.map-link:hover {
+  background-color: #CEE1EE;
+  border-style: solid;
+}
+
+.map-link.is-fukuoka {
+  border-color: var(--fukuoka);
+  background-color: var(--fukuoka-soft);
+  color: var(--fukuoka-dark);
+}
+
+.map-link.is-fukuoka:hover {
+  background-color: #F2D7CA;
+}
+
+/* ---------- 第一頁：三段式實體登機證 ---------- */
+.boarding-pass {
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(2px 3px 0 rgba(92, 79, 60, 0.14));
+}
+
+.bp-top {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+
+.bp-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: var(--hokkaido);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.bp-band.is-fukuoka {
+  background-color: var(--fukuoka);
+}
+
+.bp-flight-no {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  padding: 1px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+}
+
+.bp-body {
+  padding: 14px 16px 8px;
+}
+
+.bp-route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.bp-point {
+  min-width: 0;
+}
+
+.bp-point.is-end {
+  text-align: right;
+}
+
+.airport-code {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.flight-time {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--hokkaido-dark);
+  margin-top: 2px;
+}
+
+.flight-time.is-fukuoka {
+  color: var(--fukuoka-dark);
+}
+
+.airport-name {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.bp-path {
+  color: var(--hokkaido);
+  line-height: 0;
+}
+
+.bp-path.is-fukuoka {
+  color: var(--fukuoka);
+}
+
+.bp-path-svg {
+  display: block;
+  width: 68px;
+  height: auto;
+}
+
+.bp-date-line {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* 登機證中間真透明撕票缺口列 */
+.bp-tear {
+  display: flex;
+  align-items: stretch;
+  height: 24px;
+  line-height: 0;
+}
+
+.bp-notch-svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.bp-tear-line {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.bp-tear-line::before {
+  content: "";
+  flex: 1;
+  background-color: var(--bg-surface);
+}
+
+.bp-tear-line::after {
+  content: "";
+  flex: 1;
+  background-color: var(--bg-kraft);
+  border-top: 1.5px dashed var(--border-ink);
+}
+
+/* 登機證牛皮紙票根 */
+.bp-stub {
+  background-color: var(--bg-kraft);
+  border: 1.5px solid var(--border-ink);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  padding: 10px 16px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bp-stub-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bp-airline {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.bp-barcode-svg {
+  display: block;
+  color: var(--text);
+  opacity: 0.72;
+}
+
+.bp-stub-right {
+  text-align: right;
+}
+
+.bp-price-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.money-strong {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bp-price {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ---------- 和紙膠帶訂房便條卡 ---------- */
+.voucher-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  padding: 24px 18px 16px;
+  box-shadow: var(--paper-shadow);
+}
+
+.hotel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hotel-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kv-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.kv-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px;
+  font-size: 0.9rem;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+}
+
+.kv-row dt {
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.kv-row dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.card-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- 第二頁：打孔吊牌日期籤 & 垂直時間軸 ---------- */
+.day-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  margin-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.day-chip {
+  position: relative;
+  min-width: 78px;
+  min-height: 76px;
+  padding: 16px 10px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-ink);
+  background-color: var(--bg-surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  text-align: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  box-shadow: 1px 2px 0 rgba(92, 79, 60, 0.12);
+  transition: transform 0.12s ease;
+}
+
+/* 吊牌頂部打孔圓圈 */
+.day-chip::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--bg-page);
+  border: 1.2px solid var(--border-ink);
+}
+
+.day-chip:hover {
+  background-color: var(--hokkaido-soft);
+}
+
+.day-chip.is-fukuoka:hover {
+  background-color: var(--fukuoka-soft);
+}
+
+.day-chip .chip-day {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--hokkaido);
+}
+
+.day-chip.is-fukuoka .chip-day {
+  color: var(--fukuoka);
+}
+
+.day-chip .chip-date {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.day-chip .chip-week {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.day-chip[aria-pressed="true"] {
+  background-color: var(--hokkaido);
+  border-color: var(--hokkaido-dark);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 2px 4px 0 rgba(35, 75, 99, 0.22);
+}
+
+.day-chip[aria-pressed="true"] .chip-day,
+.day-chip[aria-pressed="true"] .chip-week {
+  color: #E3EEF5;
+}
+
+.day-chip.is-fukuoka[aria-pressed="true"] {
+  background-color: var(--fukuoka);
+  border-color: var(--fukuoka-dark);
+  box-shadow: 2px 4px 0 rgba(155, 70, 41, 0.22);
+}
+
+.day-chip.is-fukuoka[aria-pressed="true"] .chip-day,
+.day-chip.is-fukuoka[aria-pressed="true"] .chip-week {
+  color: #FBE9E2;
+}
+
+.day-header-card {
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px 16px;
+  position: relative;
+  box-shadow: var(--paper-shadow);
+}
+
+.day-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.day-subtitle {
+  margin: 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* 垂直虛線時間軸 */
+.scrapbook-timeline {
+  position: relative;
+  padding-left: 0;
+}
+
+.tl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  align-items: stretch;
+  padding-bottom: 14px;
+}
+
+.tl-row:last-child {
+  padding-bottom: 0;
+}
+
+.tl-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.tl-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 2px dashed var(--hokkaido-border);
+}
+
+.tl-rail.is-fukuoka::before {
+  border-left-color: var(--fukuoka-border);
+}
+
+.tl-row:first-child .tl-rail::before {
+  top: 18px;
+}
+
+.tl-row:last-child .tl-rail::before {
+  bottom: auto;
+  height: 20px;
+}
+
+.tl-node {
+  position: relative;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  margin-top: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hokkaido);
+  background-color: var(--hokkaido-soft);
+  color: var(--hokkaido-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 1px 2px 0 rgba(92, 79, 60, 0.12);
+}
+
+.tl-node.is-fukuoka {
+  border-color: var(--fukuoka);
+  background-color: var(--fukuoka-soft);
+  color: var(--fukuoka-dark);
+}
+
+.tl-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--paper-shadow);
+  min-width: 0;
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.time-sticker {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background-color: var(--hokkaido);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-sticker.is-fukuoka {
+  background-color: var(--fukuoka);
+}
+
+/* 交通車票籤 */
+.transit-ticket {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px dashed var(--hokkaido);
+  background-color: var(--hokkaido-soft);
+  color: var(--hokkaido-dark);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.transit-ticket.is-fukuoka {
+  border-color: var(--fukuoka);
+  background-color: var(--fukuoka-soft);
+  color: var(--fukuoka-dark);
+}
+
+.item-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.item-note {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.item-note p {
+  margin: 0;
+}
+
+.item-note p + p {
+  margin-top: 4px;
+}
+
+/* 牛皮紙住宿夾頁 */
+.stay-pocket {
+  margin-top: 18px;
+  background-color: var(--bg-kraft);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--paper-shadow);
+}
+
+/* ---------- 第三頁：三餐總表（手機線圈菜單卡、桌機手帳表） ---------- */
+.meals-desktop {
+  display: none;
+}
+
+.meals-mobile {
+  display: block;
+}
+
+@media (min-width: 820px) {
+  .meals-desktop {
+    display: block;
+  }
+  .meals-mobile {
+    display: none;
+  }
+}
+
+.spiral-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--paper-shadow);
+}
+
+.spiral-card + .spiral-card {
+  margin-top: 14px;
+}
+
+.spiral-top {
+  background-color: var(--bg-note);
+  border-bottom: 1px dashed var(--border-ink);
+  padding: 4px 10px 0;
+  line-height: 0;
+}
+
+.spiral-svg {
+  display: block;
+  width: 100%;
+  height: 18px;
+}
+
+.spiral-body {
+  padding: 12px 16px 16px;
+}
+
+.data-table-wrap {
+  overflow-x: auto;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  box-shadow: var(--paper-shadow);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px dashed var(--border);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table th {
+  background-color: var(--bg-kraft);
+  border-bottom: 1.5px solid var(--border-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.data-table td.is-num,
+.data-table th.is-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- 便利貼提示框 ---------- */
+.sticky-note {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-ink);
+  background-color: var(--bg-note);
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 16px;
+  box-shadow: var(--paper-shadow);
+}
+
+.sticky-note.is-hokkaido {
+  background-color: var(--hokkaido-soft);
+  border-color: var(--hokkaido-border);
+  color: var(--hokkaido-dark);
+}
+
+.sticky-note.is-fukuoka {
+  background-color: var(--fukuoka-soft);
+  border-color: var(--fukuoka-border);
+  color: var(--fukuoka-dark);
+}
+
+.sticky-note.is-warn {
+  border-color: var(--danger-border);
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+.sticky-note .icon {
+  margin-top: 2px;
+}
+
+.sticky-card {
+  position: relative;
+  background-color: var(--bg-note);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 24px 16px 16px;
+  box-shadow: var(--paper-shadow);
+}
+
+.sticky-card.is-hokkaido {
+  background-color: var(--hokkaido-soft);
+  border-color: var(--hokkaido-border);
+}
+
+.sticky-card.is-fukuoka {
+  background-color: var(--fukuoka-soft);
+  border-color: var(--fukuoka-border);
+}
+
+/* ---------- 表單 ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .form-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .form-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: 2px solid var(--hokkaido);
+  outline-offset: 1px;
+  border-color: var(--hokkaido);
+}
+
+.field-error {
+  font-size: 0.8rem;
+  color: var(--danger);
+  min-height: 1.1em;
+}
+
+.form-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.inline-feedback {
+  font-size: 0.85rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.inline-feedback.is-error {
+  color: var(--danger);
+}
+
+/* ---------- 摘要票根統計格 ---------- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .summary-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .summary-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.summary-box {
+  padding: 14px 16px;
+  border: 1.5px dashed var(--border-ink);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-note);
+}
+
+.summary-box.is-stub {
+  background-color: var(--bg-kraft);
+  border-style: solid;
+}
+
+.summary-label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.summary-value {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-sub {
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.breakdown-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breakdown-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown-list li span:last-child {
+  font-family: var(--font-mono);
+}
+
+.breakdown-list li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- 家計簿記帳列 ---------- */
+.receipt-list {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--paper-shadow);
+}
+
+.receipt-row {
+  padding: 14px 16px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.receipt-row:last-child {
+  border-bottom: none;
+}
+
+.expense-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.expense-main {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.expense-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.expense-meta {
+  margin-top: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.expense-amount {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.expense-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- 第五、六頁：活頁打孔橫線筆記紙 ---------- */
+.checklist-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.progress-text {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--hokkaido-dark);
+  padding: 4px 10px;
+  border: 1.5px solid var(--hokkaido-border);
+  border-radius: 999px;
+  background-color: var(--hokkaido-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.looseleaf-sheet {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--paper-shadow-strong);
+}
+
+.looseleaf-row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  border-bottom: 1px solid #E6DFD2;
+}
+
+.looseleaf-row:last-child {
+  border-bottom: none;
+}
+
+.looseleaf-margin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FAF6ED;
+  border-right: 1px solid #E4BCB6;
+  box-shadow: inset -3px 0 0 #FAF6ED, inset -4px 0 0 #E4BCB6;
+}
+
+.punch-hole {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--bg-page);
+  border: 1.2px solid var(--border-ink);
+}
+
+.looseleaf-content {
+  padding: 10px 14px;
+  min-width: 0;
+}
+
+.checklist-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  flex: 1 1 200px;
+  cursor: pointer;
+}
+
+.check-input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--hokkaido);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.check-text.is-done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.check-note {
+  margin-top: 2px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.stamp-sumi {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  transform: rotate(-10deg);
+  flex-shrink: 0;
+}
+
+.check-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- 第八頁：明信片打卡小籤 ---------- */
+.postcard-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--paper-shadow);
+}
+
+.postcard-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stamp-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px dashed var(--hokkaido);
+  border-radius: 4px;
+  background-color: var(--hokkaido-soft);
+  color: var(--hokkaido-dark);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stamp-tag.is-fukuoka {
+  border-color: var(--fukuoka);
+  background-color: var(--fukuoka-soft);
+  color: var(--fukuoka-dark);
+}
+
+.spot-name {
+  margin: 8px 0 3px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.spot-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ---------- 備份列 ---------- */
+.backup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.backup-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hidden-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- 匯率換算 ---------- */
+.converter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .converter-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- 緊急電話印章卡 ---------- */
+.emergency-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--paper-shadow);
+}
+
+.emergency-num {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--stamp-red);
+  line-height: 1.1;
+}
+
+/* ---------- 空狀態 ---------- */
+.empty-state {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- 頁尾 ---------- */
+.site-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 10px 16px 36px;
+}
+
+.footer-note {
+  border-top: 1.5px dashed var(--border-ink);
+  padding-top: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer-note p {
+  margin: 0;
+}

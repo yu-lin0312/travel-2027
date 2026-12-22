@@ -1,0 +1,10 @@
+# 作業系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# 匯出的個人記帳／清單備份檔（避免誤傳到公開 repo）
+travel-backup-*.json
+*.log
