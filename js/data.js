@@ -539,48 +539,56 @@ window.TRIP_DATA = {
       date: '2027-01-03',
       weekday: '日',
       region: 'fukuoka',
-      title: '太宰府與柳川一日遊',
+      title: '太宰府、挑 HOKA、福岡塔夜景',
       stayHotelId: 's-peria-hakata',
       items: [
         {
-          time: '09:00-11:30',
+          time: '早餐時段',
+          icon: 'coffee',
+          title: '早餐：博多站地下街或天神買輕食咖啡',
+          transport: '',
+          notes: '不加購 S-Peria 飯店早餐。',
+          mapQuery: '博多站地下街 福岡'
+        },
+        {
+          time: '上午',
           icon: 'shrine',
-          title: '太宰府天滿宮參拜、逛表參道（吃梅枝餅）',
+          title: '太宰府天滿宮參拜、吃現烤梅枝餅',
           transport: '西鐵',
-          notes: '',
+          notes: '拿掉柳川行程，步調輕鬆。',
           mapQuery: '太宰府天滿宮 福岡'
         },
         {
-          time: '12:30-13:30',
-          icon: 'train',
-          title: '轉乘前往柳川',
-          transport: '西鐵',
-          notes: '',
-          mapQuery: '西鉄柳川駅 福岡'
+          time: '下午',
+          icon: 'bag',
+          title: '博多運河城 Alpen FUKUOKA（挑 HOKA 鞋子）',
+          transport: '',
+          notes: '營業至 21:00，全室內試穿並辦理退稅。',
+          mapQuery: 'Alpen FUKUOKA キャナルシティ博多'
         },
         {
-          time: '13:30',
+          time: '傍晚',
+          icon: 'camera',
+          title: '福岡塔觀景台（博多灣夕陽／夜景）',
+          transport: '',
+          notes: '營業至 22:00，沒有趕下一攤預約的壓力。',
+          mapQuery: '福岡塔'
+        },
+        {
+          time: '晚餐時段',
           icon: 'food',
-          title: '午餐：立花うどん',
-          transport: '',
-          notes: '柳川鮮蝦天婦羅烏龍麵。',
-          mapQuery: '立花うどん 柳川'
+          title: '晚餐：MARK IS 福岡ももち',
+          transport: '步行',
+          notes: '直接走到隔壁用餐，美食街與部分餐廳營業至 21:00–22:00，不用訂位、全室內。可從 2F/3F 的日式定食（おぼんdeごはん）、博多天婦羅（たかお）、名島亭拉麵，或 Kanazawa Maimon Sushi（生熟食可分開點）中挑一間。',
+          mapQuery: 'MARK IS 福岡ももち'
         },
         {
-          time: '15:00-16:30',
-          icon: 'ship',
-          title: '柳川遊船（約 70 分鐘）',
+          time: '晚間',
+          icon: 'bag',
+          title: '回飯店前採買水果與優格',
           transport: '',
-          notes: '',
-          mapQuery: '柳川川下り 柳川'
-        },
-        {
-          time: '19:00',
-          icon: 'food',
-          title: '晚餐：天神／中洲彈性用餐',
-          transport: '',
-          notes: '海鮮鐵板燒或炭烤海鮮，如磯貝。',
-          mapQuery: '磯貝 天神 福岡'
+          notes: '順路去博多阪急 B1（20:00 打烊）或 24 小時的 Sunny 駅南店。',
+          mapQuery: 'Sunny 駅南店 福岡'
         }
       ]
     },
@@ -770,10 +778,10 @@ window.TRIP_DATA = {
     {
       date: '2027/01/03 (日)',
       region: 'fukuoka',
-      breakfast: '博多站或天神輕食（不加購早餐）',
-      lunch: '立花うどん（柳川鮮蝦天婦羅烏龍麵）',
-      dinner: '天神／中洲彈性用餐（推薦海鮮鐵板燒或炭烤海鮮，如磯貝）',
-      marketNote: '博多阪急 B1 或 Sunny 駅南店，回飯店途中順路採買'
+      breakfast: '博多站地下街或天神隨手買輕食咖啡（不加購 S-Peria 飯店早餐）',
+      lunch: '太宰府順路吃現烤梅枝餅（未另排午餐）',
+      dinner: 'MARK IS 福岡ももち（おぼんdeごはん、博多天婦羅たかお、名島亭拉麵或 Kanazawa Maimon Sushi）',
+      marketNote: '博多阪急 B1（20:00 打烊）或 Sunny 駅南店（24 小時）補水果與優格'
     },
     {
       date: '2027/01/04 (一)',
@@ -863,12 +871,13 @@ window.TRIP_DATA = {
         { name: '櫛田神社', type: '景點', note: 'D6 元旦初詣', query: '櫛田神社 福岡' },
         { name: '一蘭拉麵 總本店', type: '餐廳', note: 'D6 晚餐（中洲川端站）', query: '一蘭 本社総本店 福岡' },
         { name: '天神地下街', type: '購物', note: 'D7、D9', query: '天神地下街 福岡' },
-        { name: '博多運河城', type: '購物', note: 'D7 早上', query: '博多運河城 福岡' },
+        { name: '博多運河城', type: '購物', note: 'D7 早上／D8 下午', query: '博多運河城 福岡' },
+        { name: 'Alpen FUKUOKA（博多運河城）', type: '購物', note: 'D8 下午挑 HOKA 鞋子、可辦退稅（營業至 21:00）', query: 'Alpen FUKUOKA キャナルシティ博多' },
         { name: 'Pietro（ピエトロ）義大利麵', type: '餐廳', note: 'D7 午餐', query: 'ピエトロ 天神 福岡' },
         { name: '大名商圈', type: '購物', note: 'D7、D9', query: '大名 福岡' },
         { name: '炉端とおでん 呼炉凪来 天神店', type: '餐廳', note: 'D7 晚餐', query: '呼炉凪来 天神店 福岡' },
-        { name: '磯貝', type: '餐廳', note: 'D8 晚餐推薦選項之一', query: '磯貝 天神 福岡' },
-        { name: 'MARK IS 福岡ももち', type: '購物／美食', note: 'D9 早午餐', query: 'MARK IS 福岡ももち' },
+        { name: '福岡塔', type: '景點', note: 'D8 傍晚觀景台看博多灣夕陽／夜景（營業至 22:00）', query: '福岡塔' },
+        { name: 'MARK IS 福岡ももち', type: '購物／美食', note: 'D8 晚餐／D9 早午餐', query: 'MARK IS 福岡ももち' },
         { name: 'BOSS E・ZO FUKUOKA（teamLab）', type: '景點', note: 'D9 上午', query: 'BOSS E・ZO FUKUOKA' },
         { name: '西川展示場福岡', type: '預約體驗', note: 'D9 14:00 訂製枕頭諮詢', query: '西川 天神 福岡' },
         { name: '天神渡邊通屋台', type: '宵夜', note: 'D9 20:30（視情況）', query: '渡辺通 屋台 福岡' },
@@ -881,15 +890,7 @@ window.TRIP_DATA = {
       city: '太宰府',
       region: 'fukuoka',
       spots: [
-        { name: '太宰府天滿宮', type: '景點', note: 'D8 上午（表參道吃梅枝餅）', query: '太宰府天滿宮 福岡' }
-      ]
-    },
-    {
-      city: '柳川',
-      region: 'fukuoka',
-      spots: [
-        { name: '立花うどん', type: '餐廳', note: 'D8 午餐（鮮蝦天婦羅烏龍麵）', query: '立花うどん 柳川' },
-        { name: '柳川遊船', type: '體驗', note: 'D8 下午（約 70 分鐘）', query: '柳川川下り 柳川' }
+        { name: '太宰府天滿宮', type: '景點', note: 'D8 上午（吃現烤梅枝餅）', query: '太宰府天滿宮 福岡' }
       ]
     }
   ]

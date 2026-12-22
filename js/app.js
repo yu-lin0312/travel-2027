@@ -20,8 +20,7 @@
     '小樽': 'OTARU',
     '洞爺湖': 'LAKE TOYA',
     '福岡': 'FUKUOKA',
-    '太宰府': 'DAZAIFU',
-    '柳川': 'YANAGAWA'
+    '太宰府': 'DAZAIFU'
   };
 
   var state = {
