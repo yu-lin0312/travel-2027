@@ -16,7 +16,8 @@
    - 所有 key 必須加上 `trip2027_` 前綴（統一寫在 `js/storage.js`）。
    - `JSON.parse` 必須放在 `try/catch` 內，資料異常時退回預設值。
 
-4. **相容性與安全性**
+4. **相容性、版次與安全性**
    - 不使用 ES modules（`import`／`export`）或 `fetch`，確保直接以 `file://` 開啟也能正常運作。
+   - 每次更新內容並推送到 GitHub Pages 時，同步更新 `js/data.js` 的 `meta.version`／`meta.updatedAt`，以及 `index.html` 引用 `css`／`js` 的 `?v=...` 參數，避免手機瀏覽器快取舊版內容。
    - 所有使用者輸入與動態文字在插入 HTML 前，必須經過 `escapeHtml`。
    - 所有檔案一律使用 UTF-8（無 BOM）編碼。

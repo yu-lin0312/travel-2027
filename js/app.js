@@ -1075,6 +1075,10 @@
     renderBudgetTab();
     renderSpotsTab();
     renderInfoTab();
+    var verEl = document.getElementById('site-version');
+    if (verEl && DATA.meta.version) {
+      verEl.textContent = '版次 ' + DATA.meta.version + (DATA.meta.updatedAt ? '（更新日期：' + DATA.meta.updatedAt + '）' : '');
+    }
     setActiveTab(getTabFromHash());
   }
 

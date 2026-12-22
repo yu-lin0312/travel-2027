@@ -2,6 +2,8 @@
 window.TRIP_DATA = {
   meta: {
     title: '日本跨年雙城：北海道 & 福岡',
+    version: 'v1.1.0',
+    updatedAt: '2026/12/22',
     startDate: '2026-12-27',
     endDate: '2027-01-05',
     nights: 9,

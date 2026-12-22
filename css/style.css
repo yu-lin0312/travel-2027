@@ -1651,3 +1651,10 @@ body {
 .footer-note p {
   margin: 0;
 }
+
+.footer-version {
+  margin-top: 6px !important;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
